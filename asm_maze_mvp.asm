@@ -30,6 +30,16 @@ section .text
 	global _start
 
 _start:
+	; read cpu time-stamp counter
+	rdtsc                          ; loads the 64-bit cycle counter into EDX (upper) and EAX (lower)
+
+	; Combine 32-bit register into one 64-bit seed
+	shl rdx, 32                   ; shift the upper 32 bits into the high half of RDX
+	or rax, rdx                  ; merge rdx and eax together into rax
+
+	; store seed
+	mov [seed], rax
+
 	main_loop:
 		; Print the prompt
 		mov rax, 1                 ; syscall: sys_write
