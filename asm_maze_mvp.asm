@@ -1,3 +1,4 @@
+default rel
 
 section .data
 	; LCG Initial State
@@ -34,7 +35,7 @@ _start:
 		mov rax, 1                 ; syscall: sys_write
 		mov rdi, 1                 ; stout
 		mov rsi, prompt            ; pointer to prompt string
-		mov rdx, prompt_len        ; length of prompt
+		mov rdx, prompt_ln        ; length of prompt
 		syscall
 
 		; Read user ompit
@@ -74,7 +75,7 @@ _start:
 		div rcx                    ; divide RDX:RAX by 3. Remainder goes to RDX
 
 		; output rooms
-		mv r8, rdx                 ; move remainder to r8 to clear rdx
+		mov r8, rdx                 ; move remainder to r8 to clear rdx
 
 		mov rax, 1                 ; syscall: sys_write
 		mov rdi, 1                 ; stout
